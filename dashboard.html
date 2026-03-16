@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-dark">
+        <i class="bi bi-speedometer2"></i> Admin Dashboard
+    </h2>
+
+    <div class="row g-4">
+
+        <!-- Total Patients -->
+        <div class="col-md-3">
+            <div class="card shadow-lg border-0">
+                <div class="card-body text-center">
+                    <i class="bi bi-people-fill fs-1 text-primary"></i>
+                    <h5 class="mt-2">Total Patients</h5>
+                    <h2 class="fw-bold text-primary">
+                        {{ total_patients }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Appointments -->
+        <div class="col-md-3">
+            <div class="card shadow-lg border-0">
+                <div class="card-body text-center">
+                    <i class="bi bi-calendar-check-fill fs-1 text-success"></i>
+                    <h5 class="mt-2">Total Appointments</h5>
+                    <h2 class="fw-bold text-success">
+                        {{ total_appointments }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- ICU Beds -->
+        <div class="col-md-3">
+            <div class="card shadow-lg border-0">
+                <div class="card-body text-center">
+                    <i class="bi bi-hospital-fill fs-1 text-warning"></i>
+                    <h5 class="mt-2">Available ICU Beds</h5>
+                    <h2 class="fw-bold text-warning">
+                        {{ icu_beds }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Queue -->
+        <div class="col-md-3">
+            <div class="card shadow-lg border-0">
+                <div class="card-body text-center">
+                    <i class="bi bi-exclamation-triangle-fill fs-1 text-danger"></i>
+                    <h5 class="mt-2">Emergency Queue</h5>
+                    <h2 class="fw-bold text-danger">
+                        {{ emergency_queue }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Refresh Button -->
+    <div class="text-center mt-4">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-dark">
+            <i class="bi bi-arrow-clockwise"></i> Refresh Dashboard
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

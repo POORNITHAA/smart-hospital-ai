@@ -1,0 +1,10 @@
+flask
+pandas
+numpy
+tensorflow
+keras
+googletranslator
+opencv-python
+pillow
+scikit-learn
+matplotlib

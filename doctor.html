@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- ADD DOCTOR -->
+    <div class="card shadow-lg mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4><i class="bi bi-person-plus"></i> Add Doctor</h4>
+        </div>
+        <div class="card-body">
+
+            <form method="POST">
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <input type="text" name="name" class="form-control" placeholder="Doctor Name" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <input type="text" name="specialist" class="form-control" placeholder="Specialization" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <input type="text" name="phone" class="form-control" placeholder="Phone">
+                    </div>
+
+                    <div class="col-md-3">
+                        <input type="number" name="experience" class="form-control" placeholder="Experience (Years)">
+                    </div>
+                </div>
+
+                <button class="btn btn-success">
+                    <i class="bi bi-plus-circle"></i> Add Doctor
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- DOCTOR LIST -->
+    <div class="card shadow-lg">
+        <div class="card-header bg-dark text-white">
+            <h4><i class="bi bi-clipboard-data"></i> Doctor Records</h4>
+        </div>
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Specialist</th>
+                        <th>Phone</th>
+                        <th>Experience</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for doctor in doctors %}
+                    <tr>
+                        <td>{{ doctor.name }}</td>
+                        <td>{{ doctor.specialist }}</td>
+                        <td>{{ doctor.phone }}</td>
+                        <td>{{ doctor.experience }} yrs</td>
+
+                        <!-- AVAILABILITY STATUS -->
+                        <td>
+                            {% if doctor.available %}
+                                <span class="badge bg-success">Available</span>
+                            {% else %}
+                                <span class="badge bg-danger">Unavailable</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- ACTION BUTTONS -->
+                        <td>
+                            <a href="{{ url_for('edit_doctor', id=doctor.id) }}"
+                               class="btn btn-warning btn-sm">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+
+                            <a href="{{ url_for('toggle_doctor', id=doctor.id) }}"
+                               class="btn btn-info btn-sm">
+                                <i class="bi bi-arrow-repeat"></i>
+                            </a>
+
+                            <a href="{{ url_for('delete_doctor', id=doctor.id) }}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Delete this doctor?')">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

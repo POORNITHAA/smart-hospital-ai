@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+
+    <!-- BOOK APPOINTMENT CARD -->
+    <div class="card shadow-lg mb-4">
+        <div class="card-header bg-primary text-white">
+            <i class="bi bi-calendar-plus-fill"></i> Book Appointment
+        </div>
+
+        <div class="card-body">
+
+            <form action="{{ url_for('appointments_page') }}" method="POST">
+
+                <div class="row mb-3">
+
+                    <div class="col-md-3">
+                        <input type="text" name="patient_name" 
+                               class="form-control" 
+                               placeholder="Patient Name" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <input type="text" name="doctor_name" 
+                               class="form-control" 
+                               placeholder="Doctor Name" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <input type="text" name="department" 
+                               class="form-control" 
+                               placeholder="Department" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <input type="date" name="date" 
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <input type="time" name="time" 
+                               class="form-control" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-circle"></i> Book Appointment
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- APPOINTMENT RECORDS CARD -->
+    <div class="card shadow-lg">
+        <div class="card-header bg-info text-white">
+            <i class="bi bi-calendar-check-fill"></i> Appointment Records
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement(
+    {
+      pageLanguage: 'en',
+      includedLanguages: 'en,ta,hi,te,kn,ml',
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+    },
+    'google_translate_element'
+  );
+}
+</script>
+
+<script type="text/javascript" 
+src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+</script>
+
+                <tbody>
+                    {% for appt in appointments %}
+                    <tr>
+                        <td>{{ appt.patient_name }}</td>
+                        <td>{{ appt.doctor_name }}</td>
+                        <td>{{ appt.department }}</td>
+                        <td>{{ appt.date }}</td>
+                        <td>{{ appt.time }}</td>
+
+                        <td>
+                            {% if appt.status == "Booked" %}
+                                <span class="badge bg-primary">Booked</span>
+                            {% elif appt.status == "Completed" %}
+                                <span class="badge bg-success">Completed</span>
+                            {% elif appt.status == "Cancelled" %}
+                                <span class="badge bg-danger">Cancelled</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ appt.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    <div id="google_translate_element"></div>
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

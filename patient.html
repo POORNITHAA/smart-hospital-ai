@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+
+    <!-- ADD PATIENT CARD -->
+    <div class="card shadow-lg mb-4">
+        <div class="card-header bg-success text-white">
+            <i class="bi bi-person-plus-fill"></i> Add Patient Details
+        </div>
+
+        <div class="card-body">
+
+            <form action="{{ url_for('patient') }}" method="POST">
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <input type="number" name="age" class="form-control" placeholder="Age" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <select name="gender" class="form-select" required>
+                            <option value="">Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <input type="text" name="phone" class="form-control" placeholder="Phone Number" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <input type="text" name="blood" class="form-control" placeholder="Blood Group" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <input type="text" name="disease" class="form-control" placeholder="Disease" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <input type="text" name="admission" class="form-control" placeholder="Admission Type (ICU / Ward / OPD)" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <select name="status" class="form-select" required>
+                            <option value="">Select Status</option>
+                            <option>Admitted</option>
+                            <option>Discharged</option>
+                            <option>Critical</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i> Add Patient
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow mb-3">
+    <div class="card-body">
+        <form method="GET" action="{{ url_for('patient') }}">
+            <div class="row">
+                <div class="col-md-4">
+                    <input type="text" name="search" class="form-control" placeholder="Search by Phone">
+                </div>
+
+                <div class="col-md-4">
+                    <select name="status" class="form-select">
+                        <option value="">Filter by Status</option>
+                        <option>Admitted</option>
+                        <option>Discharged</option>
+                        <option>Critical</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <button class="btn btn-primary">
+                        <i class="bi bi-search"></i> Search
+                    </button>
+
+                    <a href="{{ url_for('patient') }}" class="btn btn-secondary">
+                        Reset
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <!-- PATIENT RECORDS CARD -->
+    <div class="card shadow-lg">
+        <div class="card-header bg-info text-white">
+            <i class="bi bi-people-fill"></i> Patient Records
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Blood</th>
+                        <th>Disease</th>
+                        <th>Admission</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td>{{ patient.name }}</td>
+                        <td>{{ patient.age }}</td>
+                        <td>{{ patient.gender }}</td>
+                        <td>{{ patient.phone }}</td>
+                        <td>{{ patient.blood }}</td>
+                        <td>{{ patient.disease }}</td>
+                        <td>{{ patient.admission }}</td>
+
+                        <td>
+    {% if patient.status == "Critical" %}
+        <span class="badge bg-danger">Critical</span>
+    {% elif patient.status == "Admitted" %}
+        <span class="badge bg-warning text-dark">Admitted</span>
+    {% elif patient.status == "Discharged" %}
+        <span class="badge bg-success">Discharged</span>
+    {% endif %}
+</td>
+
+<td>
+    <a href="{{ url_for('edit_patient', id=patient.id) }}" 
+       class="btn btn-sm btn-warning">
+       <i class="bi bi-pencil"></i>
+    </a>
+
+    <a href="{{ url_for('delete_patient', id=patient.id) }}" 
+       class="btn btn-sm btn-danger"
+       onclick="return confirm('Are you sure?')">
+       <i class="bi bi-trash"></i>
+    </a>
+</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
